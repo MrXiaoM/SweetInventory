@@ -49,6 +49,7 @@ public class MenuIcon {
     private final @Nullable String itemModel;
     private final @Nullable String tooltipStyle;
     private final boolean hideTooltip;
+    private final boolean tooltipSplitLines;
     private final @NotNull Map<String, String> nbtStrings;
     private final @NotNull Map<String, String> nbtInts;
     private final boolean needsUpdate;
@@ -105,6 +106,7 @@ public class MenuIcon {
         this.itemModel = config.getString(alt ? "物品模型" : "item-model", null);
         this.tooltipStyle = config.getString(alt ? "提示框样式" : "tooltip-style", null);
         this.hideTooltip = config.getBoolean(alt ? "隐藏提示框" : "hide-tooltip", false);
+        this.tooltipSplitLines = config.getBoolean(alt ? "描述自动换行" : "tooltip-split-lines", false);
         this.nbtStrings = new HashMap<>();
         section = config.getConfigurationSection(alt ? "nbt字符串" : "nbt-strings");
         if (section != null) for (String key : section.getKeys(false)) {
@@ -248,6 +250,13 @@ public class MenuIcon {
      */
     public boolean hideTooltip() {
         return hideTooltip;
+    }
+
+    /**
+     * 物品描述是否自动换行
+     */
+    public boolean tooltipSplitLines() {
+        return tooltipSplitLines;
     }
 
     /**
@@ -416,6 +425,7 @@ public class MenuIcon {
         if (hideTooltip) {
             ItemStackUtil.setHideTooltip(item, true);
         }
+        ItemStackUtil.setTooltipSplitLines(item, tooltipSplitLines);
         NBT.modify(item, nbt -> {
             nbt.setString(ItemDupeFixer.TAG, id);
             if (!nbtStrings.isEmpty() || !nbtInts.isEmpty()) {
