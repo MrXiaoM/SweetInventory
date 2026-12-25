@@ -62,6 +62,8 @@ public class MenuManager extends AbstractModule {
                 if (s.startsWith("打开菜单:")) return ActionOpenMenu.of(s.substring(5).trim());
                 if (s.startsWith("[open]")) return ActionOpenMenu.of(s.substring(6).trim());
                 if (s.startsWith("open:")) return ActionOpenMenu.of(s.substring(5).trim());
+                if (s.startsWith("[openguimenu]")) return ActionOpenMenu.of(s.substring(6).trim());
+                if (s.startsWith("openguimenu:")) return ActionOpenMenu.of(s.substring(5).trim());
                 if (s.startsWith("[连接子服]")) return new ActionConnectServer(s.substring(6));
                 if (s.startsWith("连接子服:")) return new ActionConnectServer(s.substring(5));
                 if (s.startsWith("[connect]")) return new ActionConnectServer(s.substring(9));
