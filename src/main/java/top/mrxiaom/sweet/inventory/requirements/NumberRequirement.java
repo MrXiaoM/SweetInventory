@@ -63,7 +63,7 @@ public class NumberRequirement implements IRequirement {
         String type = section.getString(key + (alt ? ".类型" : ".type"));
         String input = section.getString(key + (alt ? ".输入" : ".input"));
         String output = section.getString(key + (alt ? ".输出" : ".output"));
-        Operator operator = Operator.fromString(type);
+        Operator operator = Operator.fromString(reverse && type != null ? type.substring(1) : type);
         if (input == null || output == null || operator == null) return null;
         List<IAction> denyCommands = loadActions(section, key + (alt ? ".不满足需求执行" : ".deny-commands"));
         return new NumberRequirement(reverse, operator, input, output, denyCommands);
